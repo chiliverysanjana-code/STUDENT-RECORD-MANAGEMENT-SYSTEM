@@ -1,17 +1,25 @@
+
+#include <stdio.h>
 #include "header.h"
+
 void stud_show(SLL *ptr)
 {
-    if(ptr==0)
+    if(ptr == NULL)
     {
-        printf("\nStudent list is empty.\n");
+        printf("No records available\n");
         return;
     }
-    printf("\n");
-    printf("STUDENT RECORDS\n");
-    printf("%-10s %-15s %-10s\n","ROLL NO", "NAME", "PERCENTAGE");
-    while(ptr)
+
+    printf("\nROLL\tNAME\t\tPERCENTAGE\tATTENDANCE\n");
+
+    while(ptr != NULL)
     {
-    printf("%-10d %-15s %-10.2f\n",ptr->rollno,ptr->name,ptr->percentage);
-        ptr=ptr->next;
+        printf("%d\t%-15s\t%.2f\t\t%.2f\n",
+               ptr->rollno,
+               ptr->name,
+               ptr->percentage,
+               ptr->attendance);
+
+        ptr = ptr->next;
     }
 }
