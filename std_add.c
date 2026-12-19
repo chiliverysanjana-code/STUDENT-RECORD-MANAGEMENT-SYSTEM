@@ -1,34 +1,51 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "header.h"
+
 void stud_add(SLL **ptr)
 {
-    SLL *newnode,*temp;
-    int roll = 1,found;
-    while(1)
-    {
-        found = 0;
-        temp = *ptr;
-        while(temp != NULL)
-        {
-            if(temp->rollno == roll)
-            {
-                found = 1;
-                break;
-            }
+    SLL *newnode, *temp;
+    int max = 0;
 
-            temp = temp->next;
-        }
-
-        if(found == 0)
-            break;
-
-        roll++;
-    }
     newnode = malloc(sizeof(SLL));
-    newnode->rollno = roll;
+
+    if(newnode == NULL)
+    {
+        printf("Memory allocation failed\n");
+        return;
+    }
+
+    temp = *ptr;
+
+    while(temp != NULL)
+    {
+        if(temp->rollno > max)
+            max = temp->rollno;
+
+        temp = temp->next;
+    }
+
+    newnode->rollno = max + 1;
+
     printf("Enter student name: ");
-    scanf("%s", newnode->name);
-    printf("Enter student percentage");
-    scanf("%f",&newnode->percentage);
+    scanf(" %49[^\n]", newnode->name);
+
+    do
+    {
+        printf("Enter percentage: ");
+        scanf("%f", &newnode->percentage);
+    }while(newnode->percentage < 0 ||
+           newnode->percentage > 100);
+
+    do
+    {
+        printf("Enter attendance: ");
+        scanf("%f", &newnode->attendance);
+    }while(newnode->attendance < 0 ||
+           newnode->attendance > 100);
+
     newnode->next = NULL;
 
     if(*ptr == NULL)
@@ -40,13 +57,10 @@ void stud_add(SLL **ptr)
         temp = *ptr;
 
         while(temp->next != NULL)
-        {
             temp = temp->next;
-        }
 
         temp->next = newnode;
     }
 
-    printf("\nStudent added successfully.\n");
-    printf("Assigned Roll Number = %d\n", newnode->rollno);
+    printf("Student added successfully\n");
 }
